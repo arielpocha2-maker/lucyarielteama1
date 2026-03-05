@@ -1,0 +1,145 @@
+<!DOCTYPE html> 
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>lucyarielteama</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+color:white;
+font-family:'Poppins', sans-serif;
+overflow:hidden;
+
+background:
+radial-gradient(circle at 50% 20%, #ff2fa3 0%, transparent 45%),
+radial-gradient(circle at 80% 70%, #4d4dff 0%, transparent 40%),
+radial-gradient(circle at 20% 80%, #9c27ff 0%, transparent 40%),
+#070015;
+}
+
+h1{
+font-family:'Cormorant Garamond', serif;
+font-size:70px;
+letter-spacing:4px;
+margin-bottom:10px;
+text-shadow:0 0 25px #ff2fa3;
+}
+
+button{
+margin-top:30px;
+padding:14px 40px;
+font-size:16px;
+border:none;
+border-radius:30px;
+background:#ff2fa3;
+color:white;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 20px #ff2fa3;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#poema{
+margin-top:40px;
+opacity:0;
+transition:2s;
+font-size:26px;
+max-width:700px;
+line-height:1.6;
+font-family:'Cormorant Garamond', serif;
+}
+
+/* :3 que cae */
+
+.emoji{
+position:fixed;
+top:-20px;
+font-size:22px;
+animation:caer linear forwards;
+pointer-events:none;
+}
+
+@keyframes caer{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>hola lucy</h1>
+
+<button onclick="mostrar()">tocar acá</button>
+
+<div id="poema">
+
+En algún rincón del universo  
+las casualidades se alinean  
+para que dos historias se crucen  
+en el momento exacto.
+
+<br><br>
+
+Y desde entonces,  
+incluso el silencio  
+aprende a pronunciar un nombre.
+
+</div>
+
+<audio id="musica" src="musica.mp3" loop></audio>
+
+<script>
+
+function mostrar(){
+
+document.getElementById("poema").style.opacity="1";
+
+let audio = document.getElementById("musica");
+audio.volume = 0.7;
+
+audio.play().catch(function(error){
+console.log("El navegador bloqueó el audio:", error);
+});
+
+/* lluvia de :3 */
+
+for(let i=0;i<40;i++){
+
+let e=document.createElement("div");
+e.className="emoji";
+e.innerText=":3";
+
+e.style.left=Math.random()*100+"vw";
+e.style.animationDuration=(Math.random()*3+2)+"s";
+e.style.fontSize=(Math.random()*20+15)+"px";
+
+document.body.appendChild(e);
+
+setTimeout(()=>{e.remove();},5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
